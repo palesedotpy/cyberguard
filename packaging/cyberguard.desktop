@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=CyberGuard VPN
+GenericName=OpenVPN Client
+Comment=Connect to OpenVPN profiles, one folder per country
+Exec=cyberguard
+Icon=cyberguard
+Terminal=false
+Categories=Network;Security;
+Keywords=VPN;OpenVPN;CyberGuard;Network;
+StartupNotify=true

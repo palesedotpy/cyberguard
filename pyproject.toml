@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberguard"
+version = "1.1.0"
+description = "A small OpenVPN GUI for Linux with one profile folder per country"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "palesedotpy" }]
+keywords = ["openvpn", "vpn", "linux", "pyside6", "gui", "network"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking",
+    "Topic :: Utilities",
+]
+dependencies = ["PySide6>=6.4,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+cyberguard = "cyberguard:main"
+
+[project.urls]
+Homepage = "https://github.com/palesedotpy/cyberguard"
+Repository = "https://github.com/palesedotpy/cyberguard"
+Issues = "https://github.com/palesedotpy/cyberguard/issues"
+Changelog = "https://github.com/palesedotpy/cyberguard/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["cyberguard"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["packaging/cyberguard.desktop"]
+"share/icons/hicolor/scalable/apps" = ["assets/cyberguard.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["."]
+extend-exclude = ["build", "dist", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "UP045",  # Optional[X] is clearer for our Python 3.9 floor
+    "SIM105",  # contextlib.suppress is not always clearer
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
